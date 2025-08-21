@@ -1,5 +1,5 @@
         function updateCountdown() {
-            const targetDate = new Date('2025-01-29T00:00:00');
+            const targetDate = new Date('2026-02-17T00:00:00');
             const now = new Date();
             const timeDiff = targetDate - now;
 
