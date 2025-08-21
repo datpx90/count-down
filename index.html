@@ -4,31 +4,39 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Countdown to Feb 17, 2025</title>
-	<link rel="stylesheet" href="style.css">
-	<script type="text/javascript" async="" src="script.js"></script>
+	<link rel="stylesheet" href="static/css/style.css">
+	<script type="text/javascript" async="" src="static/js/script.js"></script>
 </head>
 <body>
-    <div class="countdown-container">
-        <h1>Countdown to Lunar New Year</h1>
-        <div class="countdown">
-            <div>
-                <span id="days">0</span>
-                <span class="label">Days</span>
-            </div>
-            <div>
-                <span id="hours">0</span>
-                <span class="label">Hours</span>
-            </div>
-            <div>
-                <span id="minutes">0</span>
-                <span class="label">Minutes</span>
-            </div>
-            <div>
-                <span id="seconds">0</span>
-                <span class="label">Seconds</span>
+    <div class="full-screen-container">
+        <div class="background-image">
+            <img src="static/image/background.jpg" alt="Background">
+            <video src="static/video/firework.mp4" autoplay loop muted>
+                <track kind="captions" srclang="en" src="static/video/captions.vtt" label="English captions" default>
+                <track kind="descriptions" srclang="en" src="static/video/descriptions.vtt" label="English descriptions">
+            </video>
+        </div>
+        <div class="countdown-container">
+            <h1>Countdown to Lunar New Year</h1>
+            <div class="countdown">
+                <div>
+                    <span id="days">0</span>
+                    <span class="label">Days</span>
+                </div>
+                <div>
+                    <span id="hours">0</span>
+                    <span class="label">Hours</span>
+                </div>
+                <div>
+                    <span id="minutes">0</span>
+                    <span class="label">Minutes</span>
+                </div>
+                <div>
+                    <span id="seconds">0</span>
+                    <span class="label">Seconds</span>
+                </div>
             </div>
         </div>
     </div>
-	<canvas id="fireworksCanvas"></canvas>
 </body>
 </html>
