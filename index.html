@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MOG &amp; POG Year End Party 2026</title>
-  <meta name="description" content="Thông tin Year End Party 2026 của MOG &amp; POG: thời gian, địa điểm và sơ đồ bàn.">
+  <meta name="description" id="metaDesc" content="MOG &amp; POG Year End Party 2026 information: time, venue, seating chart and table roster.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Montserrat:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
 :root{
   --navy:#0e1a3d; --navy2:#16275a; --gold:#e6c36a; --red:#c8102e;
@@ -17,7 +17,7 @@
 *{box-sizing:border-box}
 html,body{margin:0}
 body{
-  font-family:'Montserrat',system-ui,sans-serif; color:var(--text);
+  font-family:'Montserrat','Noto Sans KR',system-ui,sans-serif; color:var(--text);
   background:radial-gradient(ellipse at 50% -10%,#1f3470 0%,var(--navy) 55%,#0a1230 100%) fixed;
   min-height:100vh; overflow-x:hidden;
 }
@@ -104,9 +104,15 @@ html{scroll-behavior:smooth}
 .scroll-hint.gone{opacity:0;pointer-events:none;animation:none}
 @keyframes hint{0%,100%{opacity:1;transform:translate(-50%,0)}50%{opacity:.25;transform:translate(-50%,10px)}}
 @media (prefers-reduced-motion:reduce){.scroll-hint{animation:none}}
+
+.lang{position:fixed;top:12px;right:12px;z-index:8;display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(8,16,44,.75);border:1px solid rgba(230,195,106,.5);backdrop-filter:blur(6px)}
+.lang button{border:0;background:none;color:var(--muted);font:700 .75rem 'Montserrat','Noto Sans KR',sans-serif;letter-spacing:.06em;padding:6px 12px;border-radius:999px;cursor:pointer}
+.lang button:hover{color:var(--text)}
+.lang button.on{background:var(--gold);color:#16204a}
 </style>
 </head>
 <body>
+  <nav class="lang" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="vi">VI</button><button type="button" data-lang="ko">한국어</button></nav>
   <canvas id="snow" aria-hidden="true"></canvas>
 
   <header class="hero">
@@ -499,90 +505,164 @@ html{scroll-behavior:smooth}
   </header>
 
   <main>
-    <section class="info" id="info" aria-label="Thông tin chính">
+    <section class="info" id="info" data-i18n-attr="aria-label:info.aria" aria-label="Key information">
       <article class="card">
         <div class="ico">🕡</div>
-        <h2>Thời gian</h2>
+        <h2 data-i18n="time.h">Time</h2>
         <p class="big">18:30</p>
-        <p class="sub">Khai tiệc</p>
-        <p class="sub"><span class="gold">18:00</span> · Bắt đầu tiếp đón</p>
-        <p class="sub" id="eventDateText">Ngày tổ chức: sẽ cập nhật</p>
-        <p class="sub small">Vui lòng có mặt từ 18:00 để check-in &amp; nhận bàn</p>
+        <p class="sub" data-i18n="time.start">Party starts</p>
+        <p class="sub"><span class="gold">18:00</span> · <span data-i18n="time.reception">Guest reception opens</span></p>
+        <p class="sub" id="eventDateText" data-i18n="time.dateTba">Date: to be announced</p>
       </article>
       <article class="card">
         <div class="ico">📍</div>
-        <h2>Địa điểm</h2>
-        <p class="big">Sảnh <span class="gold">WINTER</span></p>
-        <p class="sub">Lầu 4 · đi thang máy</p>
-        <p class="sub small">Winter Hall · 4th Floor</p>
-        <p class="sub"><b>Gala Center</b> (Hoàng Văn Thụ)</p>
-        <p class="sub small"><a class="maplink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Gala+Center+Hoang+Van+Thu">Xem trên Google Maps ↗</a></p>
+        <h2 data-i18n="venue.h">Venue</h2>
+        <p class="big" data-i18n-html="venue.big"><span class="gold">WINTER</span> Hall</p>
+        <p class="sub" data-i18n="venue.floor">4th Floor</p>
+        <p class="sub small" data-i18n="venue.small">Please proceed to Winter Hall, 4th Floor</p>
+        <p class="sub" data-i18n-html="venue.center"><b>Gala Center</b> (Hoang Van Thu)</p>
+        <p class="sub small"><a class="maplink" target="_blank" data-i18n="venue.map" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Gala+Center+Hoang+Van+Thu">View on Google Maps ↗</a></p>
       </article>
       <article class="card" id="countCard">
         <div class="ico">⏳</div>
-        <h2>Đếm ngược</h2>
+        <h2 data-i18n="cd.h">Countdown</h2>
         <div class="cd" id="cd" hidden>
-          <div><b id="d">0</b><small>Ngày</small></div>
-          <div><b id="h">0</b><small>Giờ</small></div>
-          <div><b id="m">0</b><small>Phút</small></div>
-          <div><b id="s">0</b><small>Giây</small></div>
+          <div><b id="d">0</b><small data-i18n="cd.days">Days</small></div>
+          <div><b id="h">0</b><small data-i18n="cd.hours">Hours</small></div>
+          <div><b id="m">0</b><small data-i18n="cd.minutes">Minutes</small></div>
+          <div><b id="s">0</b><small data-i18n="cd.seconds">Seconds</small></div>
         </div>
-        <p class="sub" id="cdText">Sẽ hiển thị khi có ngày tổ chức</p>
+        <p class="sub" id="cdText" data-i18n="cd.pending">Shown once the date is announced</p>
       </article>
     </section>
 
     <section class="seating">
-      <h2>Sơ đồ bố trí bàn</h2>
-      <p class="lead">Tổng <b>18 bàn</b> · bấm vào một bàn hoặc một nhóm trong chú thích để xem chi tiết.</p>
+      <h2 data-i18n="seat.h">Seating Chart</h2>
+      <p class="lead" data-i18n-html="seat.lead"><b>18 tables</b> in total · click a table or a group in the legend for details.</p>
 
       <div class="legend" id="legend"></div>
 
       <div class="map-wrap">
-        <svg id="map" viewBox="0 0 1345 590" role="img" aria-label="Sơ đồ bàn tiệc"></svg>
-        <div class="detail" id="detail">Chọn một bàn để xem thông tin.</div>
+        <svg id="map" viewBox="0 0 1345 590" role="img" data-i18n-attr="aria-label:seat.aria" aria-label="Banquet seating chart"></svg>
+        <div class="detail" id="detail"></div>
       </div>
 
       
     </section>
 
     <section class="roster">
-      <h2>Danh sách theo bàn</h2>
+      <h2 data-i18n="ros.h">Guest List by Table</h2>
       <p class="lead" id="rCount"></p>
       <div class="rtools">
-        <input id="rq" type="search" placeholder="Tìm tên, team hoặc số bàn…" aria-label="Tìm kiếm">
-        <select id="rg" aria-label="Lọc theo group"><option value="">Tất cả group</option><option value="MOG">MOG</option><option value="POG">POG</option><option value="other">Khách / khác</option></select>
-        <select id="rt2" aria-label="Lọc theo bàn"><option value="">Tất cả bàn</option></select>
+        <input id="rq" type="search" data-i18n-attr="placeholder:ros.search;aria-label:ros.searchAria" placeholder="Search name, team or table number…" aria-label="Search">
+        <select id="rg" data-i18n-attr="aria-label:ros.groupAria" aria-label="Filter by group"><option value="" data-i18n="ros.allGroups">All groups</option><option value="MOG">MOG</option><option value="POG">POG</option><option value="other" data-i18n="ros.guests">Guests / other</option></select>
+        <select id="rt2" data-i18n-attr="aria-label:ros.tableAria" aria-label="Filter by table"><option value="" data-i18n="ros.allTables">All tables</option></select>
       </div>
       <div class="rwrap">
         <table class="rtable">
-          <thead><tr><th class="c">STT</th><th>Họ và tên</th><th class="c">Group</th><th>Team</th><th class="c">Bàn</th></tr></thead>
+          <thead><tr><th class="c" data-i18n="th.no">No.</th><th data-i18n="th.name">Full Name</th><th class="c" data-i18n="th.group">Group</th><th data-i18n="th.team">Team</th><th class="c" data-i18n="th.table">Table</th></tr></thead>
           <tbody id="rbody"></tbody>
         </table>
-        <p class="rempty" id="rEmpty" hidden>Không tìm thấy kết quả.</p>
+        <p class="rempty" id="rEmpty" data-i18n="ros.empty" hidden>No results found.</p>
       </div>
     </section>
-    <a href="#info" class="scroll-hint" id="scrollHint" aria-label="Cuộn xuống để xem thông tin">
-    <span>Xem thông tin</span>
+    <a href="#info" class="scroll-hint" id="scrollHint" data-i18n-attr="aria-label:hint.aria" aria-label="Scroll down for more information">
+    <span data-i18n="hint.text">Scroll for info</span>
     <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l7 7 7-7"/><path d="M5 14l7 7 7-7" opacity=".55"/></svg>
   </a>
 
 </main>
   <script>
-/* ---------- Cấu hình sự kiện ---------- */
-// Tiệc bắt đầu lúc 18:30. Điền ngày tổ chức (YYYY-MM-DD) để bật đếm ngược.
+/* ---------- Languages: English (default), Tiếng Việt, 한국어 ---------- */
+const I18N = {
+  en: {
+    'meta.desc': 'MOG & POG Year End Party 2026 information: time, venue, seating chart and guest list.',
+    'info.aria': 'Key information',
+    'time.h': 'Time', 'time.start': 'Party starts', 'time.reception': 'Guest reception opens', 'time.dateTba': 'Date: to be announced',
+    'venue.h': 'Venue', 'venue.big': '<span class="gold">WINTER</span> Hall', 'venue.floor': '4th Floor',
+    'venue.small': 'Please proceed to Winter Hall, 4th Floor', 'venue.center': '<b>Gala Center</b> (Hoang Van Thu)', 'venue.map': 'View on Google Maps ↗',
+    'cd.h': 'Countdown', 'cd.days': 'Days', 'cd.hours': 'Hours', 'cd.minutes': 'Minutes', 'cd.seconds': 'Seconds',
+    'cd.pending': 'Shown once the date is announced', 'cd.until': 'until the party starts', 'cd.started': 'The party has started! 🎉',
+    'seat.h': 'Seating Chart', 'seat.lead': '<b>18 tables</b> in total · click a table or a group in the legend for details.',
+    'seat.aria': 'Banquet seating chart', 'seat.hint': 'Select a table to see its details.',
+    'grp.vip': 'Manager / Guest', 'grp.pog': 'POG', 'grp.mog': 'MOG', 'grp.mix': 'Combined table (MOG 6 + POG 4)', 'grp.backup': 'Backup',
+    'map.manager': 'Manager', 'map.guest': 'Guest', 'map.backup': 'BACKUP', 'map.stage': 'Fixed stage',
+    'ros.h': 'Guest List by Table', 'ros.search': 'Search name, team or table number…', 'ros.searchAria': 'Search',
+    'ros.groupAria': 'Filter by group', 'ros.tableAria': 'Filter by table', 'ros.allGroups': 'All groups', 'ros.guests': 'Guests / other',
+    'ros.allTables': 'All tables', 'ros.empty': 'No results found.',
+    'th.no': 'No.', 'th.name': 'Full Name', 'th.group': 'Group', 'th.team': 'Team', 'th.table': 'Table',
+    'hint.text': 'Scroll for info', 'hint.aria': 'Scroll down for more information'
+  },
+  vi: {
+    'meta.desc': 'Thông tin Year End Party 2026 của MOG & POG: thời gian, địa điểm, sơ đồ bàn và danh sách khách mời.',
+    'info.aria': 'Thông tin chính',
+    'time.h': 'Thời gian', 'time.start': 'Khai tiệc', 'time.reception': 'Bắt đầu tiếp đón', 'time.dateTba': 'Ngày tổ chức: sẽ cập nhật',
+    'venue.h': 'Địa điểm', 'venue.big': 'Sảnh <span class="gold">WINTER</span>', 'venue.floor': 'Lầu 4',
+    'venue.small': 'Kính mời quý khách lên Sảnh Winter, Lầu 4', 'venue.center': '<b>Gala Center</b> (Hoàng Văn Thụ)', 'venue.map': 'Xem trên Google Maps ↗',
+    'cd.h': 'Đếm ngược', 'cd.days': 'Ngày', 'cd.hours': 'Giờ', 'cd.minutes': 'Phút', 'cd.seconds': 'Giây',
+    'cd.pending': 'Sẽ hiển thị khi có ngày tổ chức', 'cd.until': 'đến giờ khai tiệc', 'cd.started': 'Tiệc đã bắt đầu! 🎉',
+    'seat.h': 'Sơ đồ bố trí bàn', 'seat.lead': 'Tổng <b>18 bàn</b> · bấm vào một bàn hoặc một nhóm trong chú thích để xem chi tiết.',
+    'seat.aria': 'Sơ đồ bàn tiệc', 'seat.hint': 'Chọn một bàn để xem thông tin.',
+    'grp.vip': 'Manager / Khách', 'grp.pog': 'POG', 'grp.mog': 'MOG', 'grp.mix': 'Bàn ghép (MOG 6 + POG 4)', 'grp.backup': 'Backup',
+    'map.manager': 'Manager', 'map.guest': 'Khách', 'map.backup': 'BACKUP', 'map.stage': 'Sân khấu cố định',
+    'ros.h': 'Danh sách theo bàn', 'ros.search': 'Tìm tên, team hoặc số bàn…', 'ros.searchAria': 'Tìm kiếm',
+    'ros.groupAria': 'Lọc theo group', 'ros.tableAria': 'Lọc theo bàn', 'ros.allGroups': 'Tất cả group', 'ros.guests': 'Khách / khác',
+    'ros.allTables': 'Tất cả bàn', 'ros.empty': 'Không tìm thấy kết quả.',
+    'th.no': 'STT', 'th.name': 'Họ và tên', 'th.group': 'Group', 'th.team': 'Team', 'th.table': 'Bàn',
+    'hint.text': 'Xem thông tin', 'hint.aria': 'Cuộn xuống để xem thông tin'
+  },
+  ko: {
+    'meta.desc': 'MOG & POG 송년 파티 2026 안내: 일시, 장소, 좌석 배치도 및 테이블별 명단.',
+    'info.aria': '주요 정보',
+    'time.h': '시간', 'time.start': '파티 시작', 'time.reception': '접수 시작', 'time.dateTba': '날짜: 추후 공지',
+    'venue.h': '장소', 'venue.big': '<span class="gold">WINTER</span> 홀', 'venue.floor': '4층',
+    'venue.small': '4층 윈터 홀로 와 주세요', 'venue.center': '<b>Gala Center</b> (Hoàng Văn Thụ)', 'venue.map': '구글 지도에서 보기 ↗',
+    'cd.h': '카운트다운', 'cd.days': '일', 'cd.hours': '시간', 'cd.minutes': '분', 'cd.seconds': '초',
+    'cd.pending': '날짜가 공지되면 표시됩니다', 'cd.until': '파티 시작까지', 'cd.started': '파티가 시작되었습니다! 🎉',
+    'seat.h': '좌석 배치도', 'seat.lead': '총 <b>18개 테이블</b> · 테이블이나 범례의 그룹을 눌러 자세히 확인하세요.',
+    'seat.aria': '연회 좌석 배치도', 'seat.hint': '테이블을 선택하면 상세 정보가 표시됩니다.',
+    'grp.vip': '매니저 / 게스트', 'grp.pog': 'POG', 'grp.mog': 'MOG', 'grp.mix': '합석 테이블 (MOG 6 + POG 4)', 'grp.backup': '예비',
+    'map.manager': '매니저', 'map.guest': '게스트', 'map.backup': '예비', 'map.stage': '고정 무대',
+    'ros.h': '테이블별 명단', 'ros.search': '이름, 팀 또는 테이블 번호 검색…', 'ros.searchAria': '검색',
+    'ros.groupAria': '그룹 필터', 'ros.tableAria': '테이블 필터', 'ros.allGroups': '전체 그룹', 'ros.guests': '게스트 / 기타',
+    'ros.allTables': '전체 테이블', 'ros.empty': '검색 결과가 없습니다.',
+    'th.no': '번호', 'th.name': '이름', 'th.group': '그룹', 'th.team': '팀', 'th.table': '테이블',
+    'hint.text': '아래로 스크롤', 'hint.aria': '아래로 스크롤하여 더 보기'
+  }
+};
+// Parameterised strings
+const FN = {
+  en: { count: n => `${n} table${n > 1 ? 's' : ''}`, 'tbl.name': n => `Table ${n}`, 'tbl.backup': () => 'Backup table', people: n => `${n} people`,
+        'ros.view': n => `View table ${n} on the chart`, 'ros.showing': (a, b) => `Showing <b>${a}</b> of ${b} guests` },
+  vi: { count: n => `${n} bàn`, 'tbl.name': n => `Bàn ${n}`, 'tbl.backup': () => 'Bàn Backup', people: n => `${n} người`,
+        'ros.view': n => `Xem bàn ${n} trên sơ đồ`, 'ros.showing': (a, b) => `Hiển thị <b>${a}</b> / ${b} người` },
+  ko: { count: n => `${n}개 테이블`, 'tbl.name': n => `${n}번 테이블`, 'tbl.backup': () => '예비 테이블', people: n => `${n}명`,
+        'ros.view': n => `${n}번 테이블을 배치도에서 보기`, 'ros.showing': (a, b) => `전체 ${b}명 중 <b>${a}</b>명 표시` }
+};
+const LOCALES = { en: 'en-GB', vi: 'vi-VN', ko: 'ko-KR' };
+let LANG = (() => {
+  const q = new URLSearchParams(location.search).get('lang');
+  let saved = null; try { saved = localStorage.getItem('lang'); } catch (e) {}
+  const l = q || saved || 'en';
+  return I18N[l] ? l : 'en';
+})();
+const T = (k, ...a) => (FN[LANG][k] ? FN[LANG][k](...a) : (I18N[LANG][k] ?? I18N.en[k] ?? k));
+
+/* ---------- Event settings ---------- */
+// The party starts at 18:30. Set EVENT_DATE (YYYY-MM-DD) to enable the countdown.
 const EVENT_DATE = '2026-12-25';
 const EVENT_TIME = '18:30';
 
-/* ---------- Dữ liệu bàn (toạ độ theo mặt bằng gốc) ---------- */
+/* ---------- Table data (coordinates follow the original floor plan) ---------- */
 const GROUPS = {
-  vip:    { label: 'Manager / Guest', color: '#8a6d1c', count: 1 },
-  pog:    { label: 'POG', color: '#b5443a', count: 6 },
-  mog:    { label: 'MOG', color: '#3d5fb4', count: 9 },
-  mix:    { label: 'Bàn ghép (MOG 6 + POG 4)', color: '#3f7a55', count: 1 },
-  backup: { label: 'Backup', color: '#6b6f76', count: 1 }
+  vip:    { color: '#8a6d1c', count: 1 },
+  pog:    { color: '#b5443a', count: 6 },
+  mog:    { color: '#3d5fb4', count: 9 },
+  mix:    { color: '#3f7a55', count: 1 },
+  backup: { color: '#6b6f76', count: 1 }
 };
 const TABLES = [
-  { n: 1, g: 'pog', x: 667, y: 215 }, { n: 2, g: 'vip', x: 757, y: 215, top: 'Manager', bot: 'Guest' },
+  { n: 1, g: 'pog', x: 667, y: 215 }, { n: 2, g: 'vip', x: 757, y: 215, top: () => T('map.manager'), bot: () => T('map.guest') },
   { n: 3, g: 'mog', x: 847, y: 215 },
   { n: 4, g: 'pog', x: 487, y: 310 }, { n: 5, g: 'pog', x: 577, y: 310 }, { n: 6, g: 'pog', x: 667, y: 310 },
   { n: 7, g: 'mix', x: 757, y: 310, top: 'MOG (6)', bot: 'POG (4)' },
@@ -590,14 +670,17 @@ const TABLES = [
   { n: 11, g: 'pog', x: 487, y: 405 }, { n: 12, g: 'pog', x: 577, y: 405 },
   { n: 13, g: 'mog', x: 667, y: 405 }, { n: 14, g: 'mog', x: 757, y: 405 }, { n: 15, g: 'mog', x: 847, y: 405 },
   { n: 16, g: 'mog', x: 937, y: 405 }, { n: 17, g: 'mog', x: 1027, y: 405 },
-  { n: 'BK', g: 'backup', x: 757, y: 497, label: 'BACKUP' }
+  { n: 'BK', g: 'backup', x: 757, y: 497, label: () => T('map.backup') }
 ];
 
-/* ---------- Sơ đồ bàn ---------- */
+/* ---------- Seating chart ---------- */
 const NS = 'http://www.w3.org/2000/svg';
 const svg = document.getElementById('map');
 const legend = document.getElementById('legend');
 const detail = document.getElementById('detail');
+const mapTexts = [];
+const glabel = k => T('grp.' + k);
+const tname = t => t.n === 'BK' ? T('tbl.backup') : T('tbl.name', t.n);
 const el = (n, a = {}, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); p && p.appendChild(e); return e; };
 
 const BG = `
@@ -674,7 +757,7 @@ const BG = `
 <path d="M373 259V247H384V259" fill="#fff" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/>
 <rect x="375.5" y="250" width="5" height="9" fill="#fff"/>
 <rect x="658" y="6" width="193" height="114" fill="#fff" stroke="#111" stroke-width="3.5"/>
-<text x="755" y="52" font-size="16.5" font-weight="700" text-anchor="middle" font-family="Montserrat,Arial">Sân khấu cố định</text>
+<text id="stageT" x="755" y="52" font-size="16.5" font-weight="700" text-anchor="middle" font-family="Montserrat,'Noto Sans KR',Arial">Fixed stage</text>
 <text x="755" y="87" font-size="16" text-anchor="middle" font-family="Montserrat,Arial">4.5m x 7.2m</text>
 <rect x="856" y="23" width="49" height="42" fill="#fff" stroke="#4a3fa0" stroke-width="2.5"/>
 <text x="880" y="52" font-size="23" fill="#4a3fa0" text-anchor="middle" font-family="Montserrat,Arial">AV</text>
@@ -688,7 +771,8 @@ svg.insertAdjacentHTML('beforeend', BG);
 
 TABLES.forEach(t => {
   const g = el('g', { class: 't', 'data-g': t.g, 'data-n': t.n, tabindex: 0, role: 'button',
-    'aria-label': (t.n === 'BK' ? 'Bàn Backup' : 'Bàn ' + t.n) + ' – ' + GROUPS[t.g].label }, svg);
+    'data-k': 1 }, svg);
+  t.node = g;
   const vis = el('g', { filter: 'url(#tsh)' }, g);
   for (let i = 0; i < 12; i++) {
     const a = i / 12 * Math.PI * 2;
@@ -696,58 +780,80 @@ TABLES.forEach(t => {
   }
   el('circle', { cx: t.x, cy: t.y, r: 30, fill: '#fff' }, vis);
   el('circle', { cx: t.x, cy: t.y, r: 27, fill: GROUPS[t.g].color }, vis);
-  const tx = (y, size, txt) => { const e = el('text', { x: t.x, y, 'text-anchor': 'middle', fill: '#fff', 'font-family': 'Montserrat,Arial,sans-serif', 'font-weight': 700, 'font-size': size, 'pointer-events': 'none' }, g); e.textContent = txt; };
+  const tx = (y, size, txt) => { const e = el('text', { x: t.x, y, 'text-anchor': 'middle', fill: '#fff', 'font-family': 'Montserrat,\'Noto Sans KR\',Arial,sans-serif', 'font-weight': 700, 'font-size': size, 'pointer-events': 'none' }, g); if (typeof txt === 'function') { mapTexts.push([e, txt]); e.textContent = txt(); } else e.textContent = txt; };
   if (t.top) { tx(t.y - 8, 8, t.top); tx(t.y + 9, 17, t.n); tx(t.y + 19, 8, t.bot); }
   else if (t.label) tx(t.y + 4, 9.5, t.label);
-  else { tx(t.y - 7, 9, GROUPS[t.g].label); tx(t.y + 13, 18, t.n); }
+  else { tx(t.y - 7, 9, () => glabel(t.g)); tx(t.y + 13, 18, t.n); }
   el('circle', { class: 'hit', cx: t.x, cy: t.y, r: 46 }, g);
   const pick = () => selectTable(t);
   g.addEventListener('click', pick);
   g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
 });
 
-let activeGroup = null;
+let activeGroup = null, selTable = null;
 function applyFilter() {
   svg.querySelectorAll('.t').forEach(g => g.classList.toggle('dim', !!activeGroup && g.dataset.g !== activeGroup));
   legend.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c.dataset.g === activeGroup));
 }
+function renderDetail() {
+  if (selTable) {
+    const t = selTable;
+    detail.innerHTML = `<b>${tname(t)}</b> · ${glabel(t.g)}` + (t.g === 'mix' ? ' · ' + T('people', 10) : '');
+  } else if (activeGroup) {
+    detail.innerHTML = `<b>${glabel(activeGroup)}</b> · ${T('count', GROUPS[activeGroup].count)}`;
+  } else detail.textContent = T('seat.hint');
+}
 function selectTable(t) {
+  selTable = t;
   svg.querySelectorAll('.t').forEach(g => g.classList.toggle('sel', g.dataset.n == t.n));
-  const gr = GROUPS[t.g];
-  const num = t.n === 'BK' ? 'Bàn Backup' : 'Bàn ' + t.n;
   if (typeof window.filterRosterTable === 'function') window.filterRosterTable(typeof t.n === 'number' ? t.n : '');
-  detail.innerHTML = `<b>${num}</b> · ${gr.label}` + (t.g === 'mix' ? ' · 10 người' : '');
+  renderDetail();
+}
+function buildLegend() {
+  legend.textContent = '';
+  Object.entries(GROUPS).forEach(([k, v]) => {
+    const b = document.createElement('button');
+    b.className = 'chip'; b.dataset.g = k;
+    b.innerHTML = `<i style="background:${v.color}"></i>${glabel(k)} <small>${T('count', v.count)}</small>`;
+    b.onclick = () => { activeGroup = activeGroup === k ? null : k; selTable = null; svg.querySelectorAll('.t.sel').forEach(g => g.classList.remove('sel')); applyFilter(); renderDetail(); };
+    legend.appendChild(b);
+  });
+  applyFilter();
+}
+function refreshMap() {
+  mapTexts.forEach(([e, f]) => { e.textContent = f(); });
+  TABLES.forEach(t => t.node && t.node.setAttribute('aria-label', tname(t) + ' – ' + glabel(t.g)));
+  const st = document.getElementById('stageT'); if (st) st.textContent = T('map.stage');
+  buildLegend(); renderDetail();
 }
 
-Object.entries(GROUPS).forEach(([k, v]) => {
-  const b = document.createElement('button');
-  b.className = 'chip'; b.dataset.g = k;
-  b.innerHTML = `<i style="background:${v.color}"></i>${v.label} <small>${v.count} bàn</small>`;
-  b.onclick = () => { activeGroup = activeGroup === k ? null : k; applyFilter();
-    detail.innerHTML = activeGroup ? `<b>${v.label}</b> · ${v.count} bàn` : 'Chọn một bàn để xem thông tin.'; };
-  legend.appendChild(b);
-});
-
-/* ---------- Đếm ngược ---------- */
+/* ---------- Countdown ---------- */
 (function () {
   const dateText = document.getElementById('eventDateText');
-  if (!EVENT_DATE) return;
-  const target = new Date(`${EVENT_DATE}T${EVENT_TIME}:00`);
-  dateText.textContent = target.toLocaleDateString('vi-VN', { weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' });
   const box = document.getElementById('cd'), txt = document.getElementById('cdText');
-  box.hidden = false; txt.textContent = 'đến giờ khai tiệc';
-  const tick = () => {
-    const diff = target - new Date();
-    if (diff <= 0) { box.hidden = true; txt.textContent = 'Tiệc đã bắt đầu! 🎉'; return; }
-    d.textContent = Math.floor(diff / 864e5);
-    h.textContent = Math.floor(diff % 864e5 / 36e5);
-    m.textContent = Math.floor(diff % 36e5 / 6e4);
-    s.textContent = Math.floor(diff % 6e4 / 1e3);
+  const target = EVENT_DATE ? new Date(`${EVENT_DATE}T${EVENT_TIME}:00`) : null;
+  let over = false;
+  window.cdRefresh = () => {
+    if (!target) { dateText.textContent = T('time.dateTba'); txt.textContent = T('cd.pending'); return; }
+    dateText.textContent = target.toLocaleDateString(LOCALES[LANG], { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    txt.textContent = over ? T('cd.started') : T('cd.until');
   };
-  tick(); setInterval(tick, 1000);
+  if (target) {
+    box.hidden = false;
+    const tick = () => {
+      const diff = target - new Date();
+      if (diff <= 0) { box.hidden = true; over = true; txt.textContent = T('cd.started'); return; }
+      d.textContent = Math.floor(diff / 864e5);
+      h.textContent = Math.floor(diff % 864e5 / 36e5);
+      m.textContent = Math.floor(diff % 36e5 / 6e4);
+      s.textContent = Math.floor(diff % 6e4 / 1e3);
+    };
+    tick(); setInterval(tick, 1000);
+  }
+  window.cdRefresh();
 })();
 
-/* ---------- Tuyết rơi ---------- */
+/* ---------- Snow ---------- */
 (function () {
   const c = document.getElementById('snow'), x = c.getContext('2d');
   let w, h, flakes = [];
@@ -766,7 +872,7 @@ Object.entries(GROUPS).forEach(([k, v]) => {
 })();
 
 
-/* ---------- Danh sách nhân sự theo bàn ---------- */
+/* ---------- Guest list by table ---------- */
 const STAFF = [["OH DONG HYUN","MOG","MGT",2],["ILGU KOO","POG","MGT",2],["PHẠM XUÂN ĐẠT","MOG","MGT",2],["TRAN BAO TOAN","POG","MGT",2],["SIVABALASUBRAMANIAN GANESH KUMAR","POG","MGT",2],["TRACY (TRANG LƯƠNG)","QSC","GUEST",2],["MICHELLE (HUYEN MY CHU)","HR/GA","GUEST",2],["Hoang Huy Pham","POG","POG",2],["Thi Minh Thu DAO","HR","GUEST",2],["Tran Thanh Tu","ODG","GUEST",2],["NGUYEN DOAN NAM","MOG","OPUS D&D",8],["PHẠM HỒNG THIÊN TÀI","MOG","ALG_LGE",8],["LÊ NHẬT","MOG","ALG_LGE",8],["LÊ HỒ BẢO KHANG","MOG","ALG_LGE",8],["LA TRUNG HIẾU","MOG","ALG_LGE",8],["PHAN HUY NHÂN","MOG","ALG_LGE",8],["ĐỖ MINH ĐỨC","MOG","ALG_CSS",8],["LÊ THANH ÂN","MOG","ALG_CSS",8],["SỲ NHẬT PHÚ","MOG","ALG_CSS",8],["DIỆP KỲ QUANG","MOG","ALG_CSS",8],["PHẠM THÁI BÌNH","MOG","MGT",3],["TRẦN NHỰT DUY","MOG","ALG_CSS",3],["TRẦN XUÂN KHOA","MOG","ALG_CSS",3],["PHẠM HUY HOÀNG","MOG","ALG_CSS",3],["ĐẶNG GIA LỘC","MOG","ALG_CSS",3],["PHẠM HOÀNG THÁI SƠN","MOG","ALG_CSS",3],["NGUYỄN MINH QUÂN","MOG","ALG_CSS",3],["NGUYỄN THẮNG","MOG","ALG_CSS",3],["TRƯƠNG ĐÌNH ÁNH","MOG","ALG_CSS",3],["NGUYỄN VĂN TÀI","MOG","ALG_CSS",3],["TRẦN QUANG ĐẠO","MOG","ALG_MRN",9],["HUỲNH TRẦN HẢI LONG","MOG","ALG_MRN",9],["HÀNG NGỌC MINH","MOG","IBIS+",9],["NGUYỄN TRẦN CAO THỊ BÍCH PHƯỢNG","MOG","IBIS+",9],["ĐẶNG VĂN TƯỜNG","MOG","IBIS+",9],["TRẦN HOÀNG LÂM","MOG","IBIS+",9],["HUỲNH GIA KHIÊM","MOG","IBIS+",9],["PHẠM MINH HIỂN","MOG","IBIS+",9],["NGUYỄN HOÀNG MINH","MOG","IBIS+",9],["LÊ NHẬT THANH","MOG","IBIS+",9],["TRẦN THỊ HOÀI THƯƠNG","MOG","ALG_GSD",13],["TÔN THÀNH AN","MOG","ALG_GSD",13],["NGUYỄN TRẦN HOÀI MỸ","MOG","ALG_GSD",13],["TRẦN MINH TRUNG","MOG","ALG_GSD",13],["HUỲNH LÊ PHƯƠNG THANH","MOG","ALG_GSD",13],["LÂM THỊ YẾN NHI","MOG","ALG_GSD",13],["LÊ NGUYỄN DIỄM QUỲNH","MOG","ALG_GSD",13],["NGUYỄN THÀNH LỘC","MOG","ALG_GSD",13],["LÂM NHỰT TRƯỜNG","MOG","ALG_GSD",13],["HỒ THIÊN KHIÊM","MOG","ALG_GSD",13],["ĐÀO THỦY TIÊN","MOG","ALG_QC",16],["NGUYỄN CÔNG HẬU","MOG","ALG_QC",16],["NGUYỄN NGỌC PHƯƠNG NHI","MOG","ALG_QC",16],["PHẠM NGUYỄN TUỆ MẪN","MOG","ALG_QC",16],["NGUYỄN THANH ĐỊNH","MOG","ALG_QC",16],["NGUYỄN THỊ HOÀNG OANH","MOG","ALG_QC",16],["HUỲNH THỊ BẢO YẾN","MOG","ALG_QC",16],["LÊ PHƯỚC VINH","MOG","ALG_QC",16],["TRANG KỲ ANH","MOG","ALG_QC",16],["NGUYỄN THỊ MẨN","MOG","ALG_QC",16],["NGUYỄN THỊ THANH TRÚC","MOG","ALG_SS",15],["TRẦN THỤY VÂN","MOG","ALG_SS",15],["PHẠM PHƯƠNG GIANG","MOG","ALG_SS",15],["TÔ THỊ KIỀU DIỄM","MOG","ALG_SS",15],["TRƯƠNG NGỌC LAN PHƯƠNG","MOG","OPUS D&D",15],["LÊ VĂN SƠN","MOG","ALG_TRD",15],["CHUNG QUANG PHƯƠNG","MOG","ALG_TRD",15],["NGUYỄN TẤN PHÁT","MOG","ALG_TRD",15],["TRẦN THANH ĐIỀN","MOG","ALG_TRD",15],["ĐÀO TRUNG HIẾU","MOG","ALLEGRO NX",17],["HÀ VIỆT TÙNG","MOG","ALLEGRO NX",17],["LÊ MINH HY","MOG","ALLEGRO NX",17],["NGUYỄN QUANG ĐỨC","MOG","ALLEGRO NX",17],["ĐẶNG PHƯỚC KHOA","MOG","ALLEGRO NX",17],["VÕ CHÍ THIỆN","MOG","ALLEGRO NX",17],["TRẦN QUANG DIỆM","MOG","ALLEGRO NX",17],["NGUYỄN BÁ NGỌC","MOG","ALLEGRO NX",17],["LƯƠNG CÔNG KỲ","MOG","ALLEGRO NX",17],["LÊ TRỌNG ÂN","MOG","ALLEGRO NX",17],["NGUYỄN MINH QUANG","MOG","CARA",10],["NGUYỄN QUANG TRUNG","MOG","CARA",10],["ĐOÀN ANH MINH","MOG","DGL",10],["THÁI THANH XUÂN","MOG","OPUS GA",10],["LƯƠNG VŨ THÁI","MOG","OPUS LICENSE",10],["NGUYỄN SỸ HOÀNG LÂM","MOG","OPUS LICENSE",10],["NGUYỄN TẤN THÀNH","MOG","OPUS LICENSE",10],["PHẠM HỮU THẮNG","MOG","OPUS LICENSE",10],["NGUYỄN THÀNH PHƯỚC","MOG","ALLEGRO NX",10],["PHẠM MAI NHẬT","MOG","ALLEGRO NX",10],["LÊ PHƯỚC THIỆN","MOG","TIGER",14],["TÔ DIỆP THIÊN ANH","MOG","TIGER",14],["NGUYỄN PHI HOÀNG VŨ","MOG","TIGER",14],["TRẦN ĐỨC NHÂN","MOG","TIGER",14],["NGUYỄN THÁI BẢO","MOG","TIGER",14],["NGUYỄN XUÂN DƯỠNG","MOG","TIGER",14],["PHẠM THANH TUẤN","MOG","ALG_FIN",14],["LÊ NGỌC TRUNG HIẾU","MOG","ALG_FIN",14],["LÊ NHẬT LINH","MOG","ALG_FIN",14],["VÕ CHÍ ĐẠI","MOG","ALG_FIN",14],["ĐỖ GIA KHÁNH","MOG","TIGER",7],["NGUYỄN BẢO ĐẠT","MOG","TIGER",7],["PHẠM NHƯ QUỲNH","MOG","TIGER",7],["NGUYỄN MINH THÙY","MOG","MGT",7],["BÙI KIM NGÂN","MOG","MGT",7],["LE HOANG PHUONG NHU","POG","IM",7],["PHAM KHANH TAN","POG","OT",7],["QUACH NHAT TRUNG","POG","OT",7],["TRAN THI THUY DUNG","POG","OT",7],["NGUYEN TRUNG NGHIA","POG","Business",7],["NGUYEN NGOC ANH DUY","POG","OT",6],["LE THANH SON","POG","OT",6],["NGUYEN LY KHANH HUY","POG","OT",6],["TRAN DANG NGOC VU","POG","OT",6],["LE TAN","POG","OT",6],["LE HONG QUAN","POG","OT",6],["HO PHUC","POG","OT",6],["LY KHANH LONG","POG","OT",6],["PHAM THAI DUONG","POG","OT",6],["TRUONG TRUNG THIEN","POG","OT",6],["NGUYEN DINH LAM","POG","OTM",11],["NGUYEN NGOC DUONG","POG","OTM",11],["VU LE HAI","POG","OTM",11],["Tran Duc Hien","POG","OTM",11],["LE VAN TRUONG","POG","OTM",11],["NGUYEN VU THANH","POG","OTM",11],["NGUYEN VIET HOANG","POG","OTM",11],["UNG TIEN DAT","POG","OTM",11],["LE THANH NHA","POG","OTM",11],["BUI DANG KHOA","POG","OTM",11],["VO TRUNG QUAN","POG","OTM",12],["NGUYEN TRUNG HIEU","POG","OTM",12],["BUI THANH DUY","POG","OTM",12],["QUACH HAI THANH","POG","OTM",12],["NGUYEN QUANG TRUONG","POG","OTM",12],["NGUYEN TRONG KINH","POG","OTM",12],["DUONG THANH NGHIA","POG","OTM",12],["CHAU MINH TRI","POG","OTM",12],["LA VĂN DUẨN","POG","OTM",12],["LE PHAN DUY TUNG","POG","OTM",12],["TRAN NGUYEN ANH","POG","OTM",4],["HA THI HONG HIEP","POG","OTM",4],["TRAN TUAN KIET","POG","OTM",4],["TRINH THI BICH PHUONG","POG","OTM",4],["TRAN TRONG LINH","POG","OTM",4],["TRAN NGOC TUONG VI","POG","OTM",4],["VUONG TAN PHAT","POG","OTM",4],["TRAN NHAT HAN LAM","POG","OTM",4],["NGUYEN NGOC THANH TRUC","POG","OTM",4],["NGUYEN DUY PHONG","POG","Business",4],["NGUYEN DUY PHU","POG","Business",1],["NGUYEN LE THI PHUC","POG","Business",1],["NGUYEN THANH NHAN","POG","Business",1],["LE THI HOANG KIM","POG","Business",1],["VO THI THUY TIEN","POG","Business",1],["NGUYEN DINH HAI TRIEU","POG","Business",1],["PHAN GIA LOC","POG","Business",1],["NGUYEN THANH TUNG","POG","Business",1],["NGUYEN HOANG BAO TRAN","POG","Business",1],["NGUYEN THI KIM OANH","POG","Business",1],["PHAM LE HUYNH HUONG","POG","Business",5],["NGUYEN THE ANH","POG","Business",5],["TRAN MINH HIEN","POG","Business",5],["NGUYEN KIM KHANH","POG","Business",5],["DAM LINH PHONG","POG","Business",5],["PHUNG QUANG THANH","POG","Business",5],["NGUYEN HUYNH THAO TIEN","POG","Business",5],["NGUYEN VU NHAT","POG","Business",5],["NGUYEN THI PHUONG THANH","POG","Business",5],["NGUYỄN THÚY ANH","POG","Business",5]];
 (function () {
   const body = document.getElementById('rbody'), q = document.getElementById('rq'),
@@ -774,7 +880,8 @@ const STAFF = [["OH DONG HYUN","MOG","MGT",2],["ILGU KOO","POG","MGT",2],["PHẠ
         cnt = document.getElementById('rCount'), empty = document.getElementById('rEmpty');
   const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase();
   const nums = [...new Set(STAFF.map(r => r[3]))].sort((a, b) => a - b);
-  nums.forEach(n => { const o = document.createElement('option'); o.value = n; o.textContent = 'Bàn ' + n; ft.appendChild(o); });
+  nums.forEach(n => { const o = document.createElement('option'); o.value = n; ft.appendChild(o); });
+  const labelOptions = () => [...ft.options].forEach(o => { if (o.value) o.textContent = T('tbl.name', o.value); });
   const idx = STAFF.map((r, i) => ({ i: i + 1, name: r[0].toLocaleUpperCase('vi-VN'), g: r[1], team: r[2], t: r[3], key: norm(r.join(' ')) }));
   function render() {
     const k = norm(q.value.trim()), g = fg.value, t = ft.value;
@@ -786,25 +893,45 @@ const STAFF = [["OH DONG HYUN","MOG","MGT",2],["ILGU KOO","POG","MGT",2],["PHẠ
       cell(r.i, 'c n'); cell(r.name);
       const gb = cell('', 'c'); const b = document.createElement('span'); b.className = 'badge ' + (r.g === 'MOG' || r.g === 'POG' ? r.g : 'x'); b.textContent = r.g; gb.appendChild(b);
       cell(r.team);
-      const tc = cell('', 'c'); const btn = document.createElement('button'); btn.className = 'tb'; btn.type = 'button'; btn.textContent = r.t; btn.title = 'Xem bàn ' + r.t + ' trên sơ đồ';
+      const tc = cell('', 'c'); const btn = document.createElement('button'); btn.className = 'tb'; btn.type = 'button'; btn.textContent = r.t; btn.title = T('ros.view', r.t);
       btn.onclick = () => { const tb = TABLES.find(x => x.n === r.t); if (tb) { selectTable(tb); document.getElementById('map').scrollIntoView({ behavior: 'smooth', block: 'center' }); } };
       tc.appendChild(btn);
       body.appendChild(tr);
     });
     empty.hidden = list.length > 0;
-    cnt.innerHTML = 'Hiển thị <b>' + list.length + '</b> / ' + STAFF.length + ' người';
+    cnt.innerHTML = T('ros.showing', list.length, STAFF.length);
   }
   [q, fg, ft].forEach(e => e.addEventListener('input', render));
   window.filterRosterTable = n => { ft.value = n; render(); };
+  window.rosterRefresh = () => { labelOptions(); render(); };
+  labelOptions();
   render();
 })();
 
-/* ---------- Mũi tên gợi ý cuộn xuống ---------- */
+/* ---------- Scroll-down hint arrow ---------- */
 (function () {
   const h = document.getElementById('scrollHint');
   const upd = () => h.classList.toggle('gone', scrollY > 60);
   addEventListener('scroll', upd, { passive: true }); upd();
 })();
+
+/* ---------- Apply language ---------- */
+function applyLang(l) {
+  LANG = I18N[l] ? l : 'en';
+  try { localStorage.setItem('lang', LANG); } catch (e) {}
+  document.documentElement.lang = LANG;
+  document.getElementById('metaDesc').setAttribute('content', T('meta.desc'));
+  document.querySelectorAll('[data-i18n]').forEach(e => { e.textContent = T(e.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-html]').forEach(e => { e.innerHTML = T(e.dataset.i18nHtml); });
+  document.querySelectorAll('[data-i18n-attr]').forEach(e => e.dataset.i18nAttr.split(';').forEach(p => { const [a, k] = p.split(':'); e.setAttribute(a, T(k)); }));
+  document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.lang === LANG));
+  refreshMap(); window.cdRefresh && window.cdRefresh(); window.rosterRefresh && window.rosterRefresh();
+}
+document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => {
+  applyLang(b.dataset.lang);
+  const u = new URL(location.href); u.searchParams.set('lang', LANG); history.replaceState(null, '', u);
+}));
+applyLang(LANG);
 </script>
 </body>
 </html>
