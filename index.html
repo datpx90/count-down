@@ -31,6 +31,7 @@ header,main,footer{position:relative;z-index:1}
 
 main{max-width:1280px;margin:0 auto;padding:0 20px 40px}
 .info{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:36px 0}
+@media (max-width:820px){.info{grid-template-columns:1fr}}
 .card{background:rgba(8,16,44,.7);border:1.5px solid rgba(230,195,106,.7);border-radius:18px;
   padding:24px;text-align:center;backdrop-filter:blur(4px)}
 .card .ico{font-size:2rem}
@@ -39,11 +40,13 @@ main{max-width:1280px;margin:0 auto;padding:0 20px 40px}
 .gold{color:var(--gold)}
 .sub{margin:.3em 0;font-weight:500}
 .sub.small{color:var(--muted);font-size:.85rem}
-.cd{display:flex;justify-content:center;gap:12px;margin:10px 0}
+.cd{display:flex;justify-content:center;gap:8px;margin:10px 0}
+.venue-name{font-size:clamp(1.7rem,2.6vw,2.2rem);white-space:nowrap}
+.hall{font-family:'Playfair Display',serif;font-weight:900;font-size:1.7rem;margin:.55em 0 .1em}
 .cd[hidden]{display:none}
-.cd div{min-width:54px}
+.cd div{min-width:44px}
 .cd b{display:block;font-size:1.9rem;font-family:'Playfair Display',serif;color:var(--gold)}
-.cd small{font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.cd small{font-size:.66rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 
 
 .seating{margin-top:48px}
@@ -109,6 +112,38 @@ html{scroll-behavior:smooth}
 .lang button{border:0;background:none;color:var(--muted);font:700 .75rem 'Montserrat','Noto Sans KR',sans-serif;letter-spacing:.06em;padding:6px 12px;border-radius:999px;cursor:pointer}
 .lang button:hover{color:var(--text)}
 .lang button.on{background:var(--gold);color:#16204a}
+
+/* ===== Mobile design ===== */
+.map-hint{display:none}
+@media (max-width:700px){
+  .hero{height:auto}
+  .hero svg{height:auto}
+  .hero{background:#0b2349}
+  .hero svg.mtop{-webkit-mask-image:linear-gradient(to bottom,#000 93%,transparent);mask-image:linear-gradient(to bottom,#000 93%,transparent);margin-bottom:-6vw;position:relative;z-index:1}
+  .hero svg.mscene{-webkit-mask-image:linear-gradient(to bottom,transparent,#000 14%,#000 82%,transparent 99.5%);mask-image:linear-gradient(to bottom,transparent,#000 14%,#000 82%,transparent 99.5%)}
+  .hero+main{margin-top:-3vw}
+  .lang{position:absolute;top:8px;right:8px;padding:2px}
+  .lang button{padding:5px 9px;font-size:.68rem}
+  main{padding-left:14px;padding-right:14px}
+  .info{gap:14px}
+  .card{padding:20px 16px}
+  .seating{margin-top:36px}
+  .legend{gap:8px;margin-bottom:14px}
+  .chip{padding:6px 11px;font-size:.78rem}
+  .map-wrap{padding:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:14px}
+  #map{width:auto;min-width:560px;height:auto}
+  .map-hint{display:block;text-align:center;color:var(--muted);font-size:.72rem;letter-spacing:.08em;margin:0 0 8px}
+  .detail{font-size:.9rem}
+  .rtools{gap:8px}
+  .rtools input{flex:1 1 100%;max-width:none}
+  .rtools select{flex:1 1 calc(50% - 4px);min-width:0}
+  .rwrap{max-height:70vh;border-radius:14px}
+  .rtable{font-size:.78rem}
+  .rtable th{padding:9px 6px;font-size:.62rem;letter-spacing:.06em}
+  .rtable td{padding:8px 6px}
+  .rtable .badge{min-width:40px;padding:2px 6px;font-size:.66rem}
+  .tb{padding:2px 9px;font-size:.78rem}
+}
 </style>
 </head>
 <body>
@@ -473,7 +508,7 @@ html{scroll-behavior:smooth}
   <rect x="-1200" y="2950" width="6700" height="50" fill="#dbe7f7"/>
 
   <!-- ===== TIÊU ĐỀ ===== -->
-  <g text-anchor="middle">
+  <g id="ttlG" text-anchor="middle">
     <g stroke="#f4c552" stroke-width="5" stroke-linecap="round">
       <line x1="1250" y1="438" x2="1660" y2="438"/><line x1="2640" y1="438" x2="3050" y2="438"/>
     </g>
@@ -491,7 +526,7 @@ html{scroll-behavior:smooth}
   </g>
 
   <!-- ===== HUY HIỆU NHÓM ===== -->
-  <g text-anchor="middle">
+  <g id="bdgG" text-anchor="middle">
     <rect x="290" y="900" width="860" height="220" rx="40" fill="#071531" fill-opacity="0.65" stroke="#f4c552" stroke-width="6"/>
     <text x="720" y="1028" class="serif" font-size="120" fill="url(#goldText)" letter-spacing="10">MOG</text>
     <text x="720" y="1078" class="sans" font-size="36" font-weight="700" fill="#ffffff" letter-spacing="4">MARITIME OPERATION GROUP</text>
@@ -517,11 +552,11 @@ html{scroll-behavior:smooth}
       <article class="card">
         <div class="ico">📍</div>
         <h2 data-i18n="venue.h">Venue</h2>
-        <p class="big" data-i18n-html="venue.big"><span class="gold">WINTER</span> Hall</p>
-        <p class="sub" data-i18n="venue.floor">4th Floor</p>
-        <p class="sub small" data-i18n="venue.small">Please proceed to Winter Hall, 4th Floor</p>
-        <p class="sub" data-i18n-html="venue.center"><b>Gala Center</b> (Hoang Van Thu)</p>
+        <p class="big venue-name" data-i18n-html="venue.center">Gala Center</p>
+        <p class="sub" data-i18n="venue.addr">(Hoang Van Thu)</p>
         <p class="sub small"><a class="maplink" target="_blank" data-i18n="venue.map" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Gala+Center+Hoang+Van+Thu">View on Google Maps ↗</a></p>
+        <p class="hall" data-i18n-html="venue.big"><span class="gold">WINTER</span> Hall</p>
+        <p class="sub" data-i18n="venue.floor">4th Floor</p>
       </article>
       <article class="card" id="countCard">
         <div class="ico">⏳</div>
@@ -542,7 +577,7 @@ html{scroll-behavior:smooth}
 
       <div class="legend" id="legend"></div>
 
-      <div class="map-wrap">
+      <div class="map-wrap"><p class="map-hint" data-i18n="map.swipe">← swipe to explore →</p>
         <svg id="map" viewBox="0 0 1345 590" role="img" data-i18n-attr="aria-label:seat.aria" aria-label="Banquet seating chart"></svg>
         <div class="detail" id="detail"></div>
       </div>
@@ -579,8 +614,7 @@ const I18N = {
     'meta.desc': 'MOG & POG Year End Party 2026 information: time, venue, seating chart and guest list.',
     'info.aria': 'Key information',
     'time.h': 'Time', 'time.start': 'Party starts', 'time.reception': 'Guest reception opens', 'time.dateTba': 'Date: to be announced',
-    'venue.h': 'Venue', 'venue.big': '<span class="gold">WINTER</span> Hall', 'venue.floor': '4th Floor',
-    'venue.small': 'Please proceed to Winter Hall, 4th Floor', 'venue.center': '<b>Gala Center</b> (Hoang Van Thu)', 'venue.map': 'View on Google Maps ↗',
+    'venue.h': 'Venue', 'venue.big': '<span class="gold">WINTER</span> Hall', 'venue.floor': '4th Floor', 'venue.center': 'Gala Center', 'venue.addr': '(Hoang Van Thu)', 'venue.map': 'View on Google Maps ↗',
     'cd.h': 'Countdown', 'cd.days': 'Days', 'cd.hours': 'Hours', 'cd.minutes': 'Minutes', 'cd.seconds': 'Seconds',
     'cd.pending': 'Shown once the date is announced', 'cd.until': 'until the party starts', 'cd.started': 'The party has started! 🎉',
     'seat.h': 'Seating Chart', 'seat.lead': '<b>18 tables</b> in total · click a table or a group in the legend for details.',
@@ -591,14 +625,13 @@ const I18N = {
     'ros.groupAria': 'Filter by group', 'ros.tableAria': 'Filter by table', 'ros.allGroups': 'All groups', 'ros.guests': 'Guests / other',
     'ros.allTables': 'All tables', 'ros.empty': 'No results found.',
     'th.no': 'No.', 'th.name': 'Full Name', 'th.group': 'Group', 'th.team': 'Team', 'th.table': 'Table',
-    'hint.text': 'Scroll for info', 'hint.aria': 'Scroll down for more information'
+    'map.swipe': '← swipe to explore →', 'hint.text': 'Scroll for info', 'hint.aria': 'Scroll down for more information'
   },
   vi: {
     'meta.desc': 'Thông tin Year End Party 2026 của MOG & POG: thời gian, địa điểm, sơ đồ bàn và danh sách khách mời.',
     'info.aria': 'Thông tin chính',
     'time.h': 'Thời gian', 'time.start': 'Khai tiệc', 'time.reception': 'Bắt đầu tiếp đón', 'time.dateTba': 'Ngày tổ chức: sẽ cập nhật',
-    'venue.h': 'Địa điểm', 'venue.big': 'Sảnh <span class="gold">WINTER</span>', 'venue.floor': 'Lầu 4',
-    'venue.small': 'Kính mời quý khách lên Sảnh Winter, Lầu 4', 'venue.center': '<b>Gala Center</b> (Hoàng Văn Thụ)', 'venue.map': 'Xem trên Google Maps ↗',
+    'venue.h': 'Địa điểm', 'venue.big': 'Sảnh <span class="gold">WINTER</span>', 'venue.floor': 'Lầu 4', 'venue.center': 'Gala Center', 'venue.addr': '(Hoàng Văn Thụ)', 'venue.map': 'Xem trên Google Maps ↗',
     'cd.h': 'Đếm ngược', 'cd.days': 'Ngày', 'cd.hours': 'Giờ', 'cd.minutes': 'Phút', 'cd.seconds': 'Giây',
     'cd.pending': 'Sẽ hiển thị khi có ngày tổ chức', 'cd.until': 'đến giờ khai tiệc', 'cd.started': 'Tiệc đã bắt đầu! 🎉',
     'seat.h': 'Sơ đồ bố trí bàn', 'seat.lead': 'Tổng <b>18 bàn</b> · bấm vào một bàn hoặc một nhóm trong chú thích để xem chi tiết.',
@@ -609,14 +642,13 @@ const I18N = {
     'ros.groupAria': 'Lọc theo group', 'ros.tableAria': 'Lọc theo bàn', 'ros.allGroups': 'Tất cả group', 'ros.guests': 'Khách / khác',
     'ros.allTables': 'Tất cả bàn', 'ros.empty': 'Không tìm thấy kết quả.',
     'th.no': 'STT', 'th.name': 'Họ và tên', 'th.group': 'Group', 'th.team': 'Team', 'th.table': 'Bàn',
-    'hint.text': 'Xem thông tin', 'hint.aria': 'Cuộn xuống để xem thông tin'
+    'map.swipe': '← vuốt để xem sơ đồ →', 'hint.text': 'Xem thông tin', 'hint.aria': 'Cuộn xuống để xem thông tin'
   },
   ko: {
     'meta.desc': 'MOG & POG 송년 파티 2026 안내: 일시, 장소, 좌석 배치도 및 테이블별 명단.',
     'info.aria': '주요 정보',
     'time.h': '시간', 'time.start': '파티 시작', 'time.reception': '접수 시작', 'time.dateTba': '날짜: 추후 공지',
-    'venue.h': '장소', 'venue.big': '<span class="gold">WINTER</span> 홀', 'venue.floor': '4층',
-    'venue.small': '4층 윈터 홀로 와 주세요', 'venue.center': '<b>Gala Center</b> (Hoàng Văn Thụ)', 'venue.map': '구글 지도에서 보기 ↗',
+    'venue.h': '장소', 'venue.big': '<span class="gold">WINTER</span> 홀', 'venue.floor': '4층', 'venue.center': 'Gala Center', 'venue.addr': '(Hoàng Văn Thụ)', 'venue.map': '구글 지도에서 보기 ↗',
     'cd.h': '카운트다운', 'cd.days': '일', 'cd.hours': '시간', 'cd.minutes': '분', 'cd.seconds': '초',
     'cd.pending': '날짜가 공지되면 표시됩니다', 'cd.until': '파티 시작까지', 'cd.started': '파티가 시작되었습니다! 🎉',
     'seat.h': '좌석 배치도', 'seat.lead': '총 <b>18개 테이블</b> · 테이블이나 범례의 그룹을 눌러 자세히 확인하세요.',
@@ -627,7 +659,7 @@ const I18N = {
     'ros.groupAria': '그룹 필터', 'ros.tableAria': '테이블 필터', 'ros.allGroups': '전체 그룹', 'ros.guests': '게스트 / 기타',
     'ros.allTables': '전체 테이블', 'ros.empty': '검색 결과가 없습니다.',
     'th.no': '번호', 'th.name': '이름', 'th.group': '그룹', 'th.team': '팀', 'th.table': '테이블',
-    'hint.text': '아래로 스크롤', 'hint.aria': '아래로 스크롤하여 더 보기'
+    'map.swipe': '← 좌우로 밀어서 보기 →', 'hint.text': '아래로 스크롤', 'hint.aria': '아래로 스크롤하여 더 보기'
   }
 };
 // Parameterised strings
@@ -768,6 +800,9 @@ const BG = `
 <rect x="1.5" y="1.5" width="1342" height="587" fill="none" stroke="#111" stroke-width="3"/>
 `;
 svg.insertAdjacentHTML('beforeend', BG);
+const mqMap = window.matchMedia('(max-width:700px)');
+const fitMap = () => svg.setAttribute('viewBox', mqMap.matches ? '410 0 700 590' : '0 0 1345 590');
+fitMap(); mqMap.addEventListener('change', fitMap);
 
 TABLES.forEach(t => {
   const g = el('g', { class: 't', 'data-g': t.g, 'data-n': t.n, tabindex: 0, role: 'button',
@@ -932,6 +967,54 @@ document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click
   const u = new URL(location.href); u.searchParams.set('lang', LANG); history.replaceState(null, '', u);
 }));
 applyLang(LANG);
+
+/* ---------- Mobile hero: recomposed (big title on top, full scene strip below) ---------- */
+(function () {
+  const hero = document.querySelector('.hero'), scene = hero.querySelector('svg');
+  const VB = scene.getAttribute('viewBox'), PAR = scene.getAttribute('preserveAspectRatio');
+  const mq = window.matchMedia('(max-width:700px)');
+  let top = null;
+  const NS = 'http://www.w3.org/2000/svg';
+  const add = (p, tag, a, txt) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (txt) e.textContent = txt; p.appendChild(e); return e; };
+  function build() {
+    top = scene.cloneNode(true);
+    top.classList.add('mtop'); top.setAttribute('aria-hidden', 'true'); top.removeAttribute('role'); top.removeAttribute('aria-label');
+    top.querySelector('#ttlG').remove(); top.querySelector('#bdgG').remove();
+    top.setAttribute('viewBox', '950 0 2400 1860'); top.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+    // repaint the sky over the scene part of the clone so only the title block remains
+    const cp = add(top, 'clipPath', { id: 'mclip' }); add(cp, 'rect', { x: -1200, y: 1180, width: 6700, height: 800 });
+    const ov = add(top, 'g', { 'clip-path': 'url(#mclip)' });
+    scene.querySelectorAll('rect[fill="url(#sky)"],ellipse[fill="url(#glowGreen)"],ellipse[fill="url(#glowGold)"],rect[fill="url(#snowB)"],rect[fill="url(#snowA)"]').forEach(n => ov.appendChild(n.cloneNode(true)));
+    const g = add(top, 'g', { 'text-anchor': 'middle' });
+    add(g, 'line', { x1: 1000, y1: 420, x2: 1560, y2: 420, stroke: '#f4c552', 'stroke-width': 6, 'stroke-linecap': 'round' });
+    add(g, 'line', { x1: 2740, y1: 420, x2: 3300, y2: 420, stroke: '#f4c552', 'stroke-width': 6, 'stroke-linecap': 'round' });
+    add(g, 'text', { x: 2150, y: 462, class: 'sans', 'font-size': 124, 'font-weight': 700, fill: 'url(#goldText)', 'letter-spacing': 30 }, 'MOG & POG');
+    add(g, 'text', { x: 2150, y: 790, class: 'serif', 'font-size': 300, fill: '#fff', 'letter-spacing': 8, filter: 'url(#shadow)' }, 'YEAR END');
+    add(g, 'text', { x: 2150, y: 1090, class: 'serif', 'font-size': 300, fill: '#fff', 'letter-spacing': 8, filter: 'url(#shadow)' }, 'PARTY 2026');
+    add(g, 'line', { x1: 1250, y1: 1185, x2: 2020, y2: 1185, stroke: '#f4c552', 'stroke-width': 5, 'stroke-linecap': 'round' });
+    add(g, 'line', { x1: 2280, y1: 1185, x2: 3050, y2: 1185, stroke: '#f4c552', 'stroke-width': 5, 'stroke-linecap': 'round' });
+    add(g, 'use', { href: '#star', transform: 'translate(2150 1185) scale(0.5)', fill: '#f4c552' });
+    add(g, 'text', { x: 2150, y: 1290, class: 'sans', 'font-size': 84, 'font-weight': 500, fill: '#d6e7ff', 'letter-spacing': 8 }, 'FROM PORT TO SEA');
+    add(g, 'text', { x: 2150, y: 1390, class: 'sans', 'font-size': 84, 'font-weight': 500, fill: '#d6e7ff', 'letter-spacing': 8 }, 'SAILING TOGETHER INTO 2027');
+    [[1030, 'MOG', 'MARITIME OPERATION GROUP'], [2250, 'POG', 'PORT OPERATION GROUP']].forEach(([x, a, b]) => {
+      add(g, 'rect', { x, y: 1470, width: 1070, height: 250, rx: 44, fill: '#071531', 'fill-opacity': .65, stroke: '#f4c552', 'stroke-width': 6 });
+      add(g, 'text', { x: x + 535, y: 1597, class: 'serif', 'font-size': 130, fill: 'url(#goldText)', 'letter-spacing': 10 }, a);
+      add(g, 'text', { x: x + 535, y: 1670, class: 'sans', 'font-size': 52, 'font-weight': 700, fill: '#fff', 'letter-spacing': 3 }, b);
+    });
+    hero.insertBefore(top, scene);
+  }
+  function fit() {
+    if (mq.matches) {
+      if (!top) build();
+      scene.classList.add('mscene'); scene.setAttribute('viewBox', '60 1200 4180 1800'); scene.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+    } else {
+      if (top) { top.remove(); top = null; }
+      scene.classList.remove('mscene');
+      scene.setAttribute('viewBox', VB); scene.setAttribute('preserveAspectRatio', PAR);
+    }
+  }
+  fit(); mq.addEventListener('change', fit);
+})();
 </script>
 </body>
 </html>
