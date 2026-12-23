@@ -607,6 +607,7 @@ html{scroll-behavior:smooth}
   </a>
 
 </main>
+  <script src="staff.js"></script>
   <script>
 /* ---------- Languages: English (default), Tiếng Việt, 한국어 ---------- */
 const I18N = {
@@ -619,7 +620,7 @@ const I18N = {
     'cd.pending': 'Shown once the date is announced', 'cd.until': 'until the party starts', 'cd.started': 'The party has started! 🎉',
     'seat.h': 'Seating Chart', 'seat.lead': '<b>18 tables</b> in total · click a table or a group in the legend for details.',
     'seat.aria': 'Banquet seating chart', 'seat.hint': 'Select a table to see its details.',
-    'grp.vip': 'Manager / Guest', 'grp.pog': 'POG', 'grp.mog': 'MOG', 'grp.mix': 'Combined table (MOG 6 + POG 4)', 'grp.backup': 'Backup',
+    'grp.vip': 'Manager / Guest', 'grp.pog': 'POG', 'grp.mog': 'MOG', 'grp.mix': 'Combined table (MOG 5 + POG 5)', 'grp.backup': 'Backup',
     'map.manager': 'Manager', 'map.guest': 'Guest', 'map.backup': 'BACKUP', 'map.stage': 'Fixed stage',
     'ros.h': 'Guest List by Table', 'ros.search': 'Search name, team or table number…', 'ros.searchAria': 'Search',
     'ros.groupAria': 'Filter by group', 'ros.tableAria': 'Filter by table', 'ros.allGroups': 'All groups', 'ros.guests': 'Guests / other',
@@ -636,7 +637,7 @@ const I18N = {
     'cd.pending': 'Sẽ hiển thị khi có ngày tổ chức', 'cd.until': 'đến giờ khai tiệc', 'cd.started': 'Tiệc đã bắt đầu! 🎉',
     'seat.h': 'Sơ đồ bố trí bàn', 'seat.lead': 'Tổng <b>18 bàn</b> · bấm vào một bàn hoặc một nhóm trong chú thích để xem chi tiết.',
     'seat.aria': 'Sơ đồ bàn tiệc', 'seat.hint': 'Chọn một bàn để xem thông tin.',
-    'grp.vip': 'Manager / Khách', 'grp.pog': 'POG', 'grp.mog': 'MOG', 'grp.mix': 'Bàn ghép (MOG 6 + POG 4)', 'grp.backup': 'Backup',
+    'grp.vip': 'Manager / Khách', 'grp.pog': 'POG', 'grp.mog': 'MOG', 'grp.mix': 'Bàn ghép (MOG 5 + POG 5)', 'grp.backup': 'Backup',
     'map.manager': 'Manager', 'map.guest': 'Khách', 'map.backup': 'BACKUP', 'map.stage': 'Sân khấu cố định',
     'ros.h': 'Danh sách theo bàn', 'ros.search': 'Tìm tên, team hoặc số bàn…', 'ros.searchAria': 'Tìm kiếm',
     'ros.groupAria': 'Lọc theo group', 'ros.tableAria': 'Lọc theo bàn', 'ros.allGroups': 'Tất cả group', 'ros.guests': 'Khách / khác',
@@ -653,7 +654,7 @@ const I18N = {
     'cd.pending': '날짜가 공지되면 표시됩니다', 'cd.until': '파티 시작까지', 'cd.started': '파티가 시작되었습니다! 🎉',
     'seat.h': '좌석 배치도', 'seat.lead': '총 <b>18개 테이블</b> · 테이블이나 범례의 그룹을 눌러 자세히 확인하세요.',
     'seat.aria': '연회 좌석 배치도', 'seat.hint': '테이블을 선택하면 상세 정보가 표시됩니다.',
-    'grp.vip': '매니저 / 게스트', 'grp.pog': 'POG', 'grp.mog': 'MOG', 'grp.mix': '합석 테이블 (MOG 6 + POG 4)', 'grp.backup': '예비',
+    'grp.vip': '매니저 / 게스트', 'grp.pog': 'POG', 'grp.mog': 'MOG', 'grp.mix': '합석 테이블 (MOG 5 + POG 5)', 'grp.backup': '예비',
     'map.manager': '매니저', 'map.guest': '게스트', 'map.backup': '예비', 'map.stage': '고정 무대',
     'ros.h': '테이블별 명단', 'ros.search': '이름, 팀 또는 테이블 번호 검색…', 'ros.searchAria': '검색',
     'ros.groupAria': '그룹 필터', 'ros.tableAria': '테이블 필터', 'ros.allGroups': '전체 그룹', 'ros.guests': '게스트 / 기타',
@@ -697,7 +698,7 @@ const TABLES = [
   { n: 1, g: 'pog', x: 667, y: 215 }, { n: 2, g: 'vip', x: 757, y: 215, top: () => T('map.manager'), bot: () => T('map.guest') },
   { n: 3, g: 'mog', x: 847, y: 215 },
   { n: 4, g: 'pog', x: 487, y: 310 }, { n: 5, g: 'pog', x: 577, y: 310 }, { n: 6, g: 'pog', x: 667, y: 310 },
-  { n: 7, g: 'mix', x: 757, y: 310, top: 'MOG (6)', bot: 'POG (4)' },
+  { n: 7, g: 'mix', x: 757, y: 310, top: 'MOG (5)', bot: 'POG (5)' },
   { n: 8, g: 'mog', x: 847, y: 310 }, { n: 9, g: 'mog', x: 937, y: 310 }, { n: 10, g: 'mog', x: 1027, y: 310 },
   { n: 11, g: 'pog', x: 487, y: 405 }, { n: 12, g: 'pog', x: 577, y: 405 },
   { n: 13, g: 'mog', x: 667, y: 405 }, { n: 14, g: 'mog', x: 757, y: 405 }, { n: 15, g: 'mog', x: 847, y: 405 },
@@ -908,7 +909,7 @@ function refreshMap() {
 
 
 /* ---------- Guest list by table ---------- */
-const STAFF = [["OH DONG HYUN","MOG","MGT",2],["ILGU KOO","POG","MGT",2],["PHẠM XUÂN ĐẠT","MOG","MGT",2],["TRAN BAO TOAN","POG","MGT",2],["SIVABALASUBRAMANIAN GANESH KUMAR","POG","MGT",2],["TRACY (TRANG LƯƠNG)","QSC","GUEST",2],["MICHELLE (HUYEN MY CHU)","HR/GA","GUEST",2],["Hoang Huy Pham","POG","POG",2],["Thi Minh Thu DAO","HR","GUEST",2],["Tran Thanh Tu","ODG","GUEST",2],["NGUYEN DOAN NAM","MOG","OPUS D&D",8],["PHẠM HỒNG THIÊN TÀI","MOG","ALG_LGE",8],["LÊ NHẬT","MOG","ALG_LGE",8],["LÊ HỒ BẢO KHANG","MOG","ALG_LGE",8],["LA TRUNG HIẾU","MOG","ALG_LGE",8],["PHAN HUY NHÂN","MOG","ALG_LGE",8],["ĐỖ MINH ĐỨC","MOG","ALG_CSS",8],["LÊ THANH ÂN","MOG","ALG_CSS",8],["SỲ NHẬT PHÚ","MOG","ALG_CSS",8],["DIỆP KỲ QUANG","MOG","ALG_CSS",8],["PHẠM THÁI BÌNH","MOG","MGT",3],["TRẦN NHỰT DUY","MOG","ALG_CSS",3],["TRẦN XUÂN KHOA","MOG","ALG_CSS",3],["PHẠM HUY HOÀNG","MOG","ALG_CSS",3],["ĐẶNG GIA LỘC","MOG","ALG_CSS",3],["PHẠM HOÀNG THÁI SƠN","MOG","ALG_CSS",3],["NGUYỄN MINH QUÂN","MOG","ALG_CSS",3],["NGUYỄN THẮNG","MOG","ALG_CSS",3],["TRƯƠNG ĐÌNH ÁNH","MOG","ALG_CSS",3],["NGUYỄN VĂN TÀI","MOG","ALG_CSS",3],["TRẦN QUANG ĐẠO","MOG","ALG_MRN",9],["HUỲNH TRẦN HẢI LONG","MOG","ALG_MRN",9],["HÀNG NGỌC MINH","MOG","IBIS+",9],["NGUYỄN TRẦN CAO THỊ BÍCH PHƯỢNG","MOG","IBIS+",9],["ĐẶNG VĂN TƯỜNG","MOG","IBIS+",9],["TRẦN HOÀNG LÂM","MOG","IBIS+",9],["HUỲNH GIA KHIÊM","MOG","IBIS+",9],["PHẠM MINH HIỂN","MOG","IBIS+",9],["NGUYỄN HOÀNG MINH","MOG","IBIS+",9],["LÊ NHẬT THANH","MOG","IBIS+",9],["TRẦN THỊ HOÀI THƯƠNG","MOG","ALG_GSD",13],["TÔN THÀNH AN","MOG","ALG_GSD",13],["NGUYỄN TRẦN HOÀI MỸ","MOG","ALG_GSD",13],["TRẦN MINH TRUNG","MOG","ALG_GSD",13],["HUỲNH LÊ PHƯƠNG THANH","MOG","ALG_GSD",13],["LÂM THỊ YẾN NHI","MOG","ALG_GSD",13],["LÊ NGUYỄN DIỄM QUỲNH","MOG","ALG_GSD",13],["NGUYỄN THÀNH LỘC","MOG","ALG_GSD",13],["LÂM NHỰT TRƯỜNG","MOG","ALG_GSD",13],["HỒ THIÊN KHIÊM","MOG","ALG_GSD",13],["ĐÀO THỦY TIÊN","MOG","ALG_QC",16],["NGUYỄN CÔNG HẬU","MOG","ALG_QC",16],["NGUYỄN NGỌC PHƯƠNG NHI","MOG","ALG_QC",16],["PHẠM NGUYỄN TUỆ MẪN","MOG","ALG_QC",16],["NGUYỄN THANH ĐỊNH","MOG","ALG_QC",16],["NGUYỄN THỊ HOÀNG OANH","MOG","ALG_QC",16],["HUỲNH THỊ BẢO YẾN","MOG","ALG_QC",16],["LÊ PHƯỚC VINH","MOG","ALG_QC",16],["TRANG KỲ ANH","MOG","ALG_QC",16],["NGUYỄN THỊ MẨN","MOG","ALG_QC",16],["NGUYỄN THỊ THANH TRÚC","MOG","ALG_SS",15],["TRẦN THỤY VÂN","MOG","ALG_SS",15],["PHẠM PHƯƠNG GIANG","MOG","ALG_SS",15],["TÔ THỊ KIỀU DIỄM","MOG","ALG_SS",15],["TRƯƠNG NGỌC LAN PHƯƠNG","MOG","OPUS D&D",15],["LÊ VĂN SƠN","MOG","ALG_TRD",15],["CHUNG QUANG PHƯƠNG","MOG","ALG_TRD",15],["NGUYỄN TẤN PHÁT","MOG","ALG_TRD",15],["TRẦN THANH ĐIỀN","MOG","ALG_TRD",15],["ĐÀO TRUNG HIẾU","MOG","ALLEGRO NX",17],["HÀ VIỆT TÙNG","MOG","ALLEGRO NX",17],["LÊ MINH HY","MOG","ALLEGRO NX",17],["NGUYỄN QUANG ĐỨC","MOG","ALLEGRO NX",17],["ĐẶNG PHƯỚC KHOA","MOG","ALLEGRO NX",17],["VÕ CHÍ THIỆN","MOG","ALLEGRO NX",17],["TRẦN QUANG DIỆM","MOG","ALLEGRO NX",17],["NGUYỄN BÁ NGỌC","MOG","ALLEGRO NX",17],["LƯƠNG CÔNG KỲ","MOG","ALLEGRO NX",17],["LÊ TRỌNG ÂN","MOG","ALLEGRO NX",17],["NGUYỄN MINH QUANG","MOG","CARA",10],["NGUYỄN QUANG TRUNG","MOG","CARA",10],["ĐOÀN ANH MINH","MOG","DGL",10],["THÁI THANH XUÂN","MOG","OPUS GA",10],["LƯƠNG VŨ THÁI","MOG","OPUS LICENSE",10],["NGUYỄN SỸ HOÀNG LÂM","MOG","OPUS LICENSE",10],["NGUYỄN TẤN THÀNH","MOG","OPUS LICENSE",10],["PHẠM HỮU THẮNG","MOG","OPUS LICENSE",10],["NGUYỄN THÀNH PHƯỚC","MOG","ALLEGRO NX",10],["PHẠM MAI NHẬT","MOG","ALLEGRO NX",10],["LÊ PHƯỚC THIỆN","MOG","TIGER",14],["TÔ DIỆP THIÊN ANH","MOG","TIGER",14],["NGUYỄN PHI HOÀNG VŨ","MOG","TIGER",14],["TRẦN ĐỨC NHÂN","MOG","TIGER",14],["NGUYỄN THÁI BẢO","MOG","TIGER",14],["NGUYỄN XUÂN DƯỠNG","MOG","TIGER",14],["PHẠM THANH TUẤN","MOG","ALG_FIN",14],["LÊ NGỌC TRUNG HIẾU","MOG","ALG_FIN",14],["LÊ NHẬT LINH","MOG","ALG_FIN",14],["VÕ CHÍ ĐẠI","MOG","ALG_FIN",14],["ĐỖ GIA KHÁNH","MOG","TIGER",7],["NGUYỄN BẢO ĐẠT","MOG","TIGER",7],["PHẠM NHƯ QUỲNH","MOG","TIGER",7],["NGUYỄN MINH THÙY","MOG","MGT",7],["BÙI KIM NGÂN","MOG","MGT",7],["LE HOANG PHUONG NHU","POG","IM",7],["PHAM KHANH TAN","POG","OT",7],["QUACH NHAT TRUNG","POG","OT",7],["TRAN THI THUY DUNG","POG","OT",7],["NGUYEN TRUNG NGHIA","POG","Business",7],["NGUYEN NGOC ANH DUY","POG","OT",6],["LE THANH SON","POG","OT",6],["NGUYEN LY KHANH HUY","POG","OT",6],["TRAN DANG NGOC VU","POG","OT",6],["LE TAN","POG","OT",6],["LE HONG QUAN","POG","OT",6],["HO PHUC","POG","OT",6],["LY KHANH LONG","POG","OT",6],["PHAM THAI DUONG","POG","OT",6],["TRUONG TRUNG THIEN","POG","OT",6],["NGUYEN DINH LAM","POG","OTM",11],["NGUYEN NGOC DUONG","POG","OTM",11],["VU LE HAI","POG","OTM",11],["Tran Duc Hien","POG","OTM",11],["LE VAN TRUONG","POG","OTM",11],["NGUYEN VU THANH","POG","OTM",11],["NGUYEN VIET HOANG","POG","OTM",11],["UNG TIEN DAT","POG","OTM",11],["LE THANH NHA","POG","OTM",11],["BUI DANG KHOA","POG","OTM",11],["VO TRUNG QUAN","POG","OTM",12],["NGUYEN TRUNG HIEU","POG","OTM",12],["BUI THANH DUY","POG","OTM",12],["QUACH HAI THANH","POG","OTM",12],["NGUYEN QUANG TRUONG","POG","OTM",12],["NGUYEN TRONG KINH","POG","OTM",12],["DUONG THANH NGHIA","POG","OTM",12],["CHAU MINH TRI","POG","OTM",12],["LA VĂN DUẨN","POG","OTM",12],["LE PHAN DUY TUNG","POG","OTM",12],["TRAN NGUYEN ANH","POG","OTM",4],["HA THI HONG HIEP","POG","OTM",4],["TRAN TUAN KIET","POG","OTM",4],["TRINH THI BICH PHUONG","POG","OTM",4],["TRAN TRONG LINH","POG","OTM",4],["TRAN NGOC TUONG VI","POG","OTM",4],["VUONG TAN PHAT","POG","OTM",4],["TRAN NHAT HAN LAM","POG","OTM",4],["NGUYEN NGOC THANH TRUC","POG","OTM",4],["NGUYEN DUY PHONG","POG","Business",4],["NGUYEN DUY PHU","POG","Business",1],["NGUYEN LE THI PHUC","POG","Business",1],["NGUYEN THANH NHAN","POG","Business",1],["LE THI HOANG KIM","POG","Business",1],["VO THI THUY TIEN","POG","Business",1],["NGUYEN DINH HAI TRIEU","POG","Business",1],["PHAN GIA LOC","POG","Business",1],["NGUYEN THANH TUNG","POG","Business",1],["NGUYEN HOANG BAO TRAN","POG","Business",1],["NGUYEN THI KIM OANH","POG","Business",1],["PHAM LE HUYNH HUONG","POG","Business",5],["NGUYEN THE ANH","POG","Business",5],["TRAN MINH HIEN","POG","Business",5],["NGUYEN KIM KHANH","POG","Business",5],["DAM LINH PHONG","POG","Business",5],["PHUNG QUANG THANH","POG","Business",5],["NGUYEN HUYNH THAO TIEN","POG","Business",5],["NGUYEN VU NHAT","POG","Business",5],["NGUYEN THI PHUONG THANH","POG","Business",5],["NGUYỄN THÚY ANH","POG","Business",5]];
+const STAFF = window.STAFF || [];   // data lives in staff.js
 (function () {
   const body = document.getElementById('rbody'), q = document.getElementById('rq'),
         fg = document.getElementById('rg'), ft = document.getElementById('rt2'),
